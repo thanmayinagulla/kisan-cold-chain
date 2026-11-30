@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KisanSheetl — Smart Cold Storage Platform for Indian Farmers</title>
+  <meta name="description" content="Classical Optimization platform helping Indian farmers find the best cold storage facilities. Supports all Indian states, 24 languages, and real-time booking." />
+  <meta name="keywords" content="cold storage, Indian farmers, classical optimization, crop storage, agriculture, kisan, cold chain" />
+  <meta name="author" content="KisanSheetl" />
+  <meta property="og:title" content="KisanSheetl — Smart Cold Storage for Indian Farmers" />
+  <meta property="og:description" content="Find optimal cold storage using Classical Multi-Factor Optimization" />
+  <meta property="og:type" content="website" />
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <!-- App CSS -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Favicon emoji -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════
+     NOTIFICATIONS
+═══════════════════════════════════════════════════ -->
+<div id="notifications"></div>
+
+<!-- ═══════════════════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════════════════ -->
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <a class="nav-brand" href="#" onclick="navigateTo('home'); return false;">
+    <div class="nav-logo">🌾</div>
+    <span class="app-name" data-i18n="app_name">KisanSheetl</span>
+  </a>
+
+  <div class="nav-menu" id="nav-menu" role="menubar">
+    <a class="nav-link active" data-page="home" role="menuitem" href="#" data-i18n="nav_home">Home</a>
+    <a class="nav-link" data-page="find" role="menuitem" href="#" data-i18n="nav_find">Find Storage</a>
+    <a class="nav-link" data-page="bookings" role="menuitem" href="#" data-i18n="nav_bookings">My Bookings</a>
+    <a class="nav-link" data-page="dashboard" role="menuitem" href="#" data-i18n="nav_dashboard">Dashboard</a>
+    <a class="nav-link" data-page="about" role="menuitem" href="#" data-i18n="nav_about">About</a>
+  </div>
+
+  <div class="nav-right">
+    <span class="data-warning-badge" data-i18n="data_label" style="background: rgba(34, 197, 94, 0.15); border-color: rgba(34, 197, 94, 0.3); color: var(--accent-green-l);">✓ National Registry Connected</span>
+    <div class="lang-select-wrapper" title="Select Language">
+      <select id="lang-selector" aria-label="Language selector"></select>
+    </div>
+    <button id="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════
+     MAIN
+═══════════════════════════════════════════════════ -->
+<main class="main-content">
+
+  <!-- ════════════ HOME PAGE ════════════ -->
+  <section id="page-home" class="page active" role="main" aria-label="Home page">
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-particles" aria-hidden="true">
+        <div class="hero-particle" style="left:10%;animation-duration:8s;animation-delay:0s"></div>
+        <div class="hero-particle" style="left:25%;animation-duration:12s;animation-delay:2s"></div>
+        <div class="hero-particle" style="left:45%;animation-duration:9s;animation-delay:1s"></div>
+        <div class="hero-particle" style="left:60%;animation-duration:11s;animation-delay:3s"></div>
+        <div class="hero-particle" style="left:75%;animation-duration:7s;animation-delay:0.5s"></div>
+        <div class="hero-particle" style="left:88%;animation-duration:10s;animation-delay:2.5s"></div>
+      </div>
+      <div class="hero-content">
+
+        <h1 data-i18n="hero_title">Optimize Your Harvest</h1>
+        <p data-i18n="hero_subtitle">Find the best cold storage near you — ranked by cost, distance, spoilage risk and market opportunity</p>
+        <button class="hero-cta" id="hero-cta">
+          🔍 <span data-i18n="hero_btn">Find Cold Storage Now</span>
+        </button>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-value">65+</div>
+            <div class="hero-stat-label">Cold Storages</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-value">36</div>
+            <div class="hero-stat-label">States & UTs</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-value">24</div>
+            <div class="hero-stat-label">Languages</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <div style="padding:3rem 1.5rem;max-width:1200px;margin:0 auto;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.25rem;">
+
+        <div class="card" style="border-top:3px solid var(--accent-green);">
+          <div style="font-size:2rem;margin-bottom:0.75rem;">🗺️</div>
+          <div style="font-weight:700;margin-bottom:0.5rem;">Interactive India Map</div>
+          <div style="font-size:0.85rem;color:var(--text-muted);">Real-time map showing farmer location, all suitable storages, recommended facility, and optimal route.</div>
+        </div>
+
+        <div class="card" style="border-top:3px solid var(--accent-amber);">
+          <div style="font-size:2rem;margin-bottom:0.75rem;">⚖️</div>
+          <div style="font-weight:700;margin-bottom:0.5rem;">Sell Now vs Store Analysis</div>
+          <div style="font-size:0.85rem;color:var(--text-muted);">Data-driven decision support comparing immediate mandi sale against holding crop in cold storage.</div>
+        </div>
+
+        <div class="card" style="border-top:3px solid var(--accent-blue);">
+          <div style="font-size:2rem;margin-bottom:0.75rem;">💰</div>
+          <div style="font-weight:700;margin-bottom:0.5rem;">Estimated Profit Calculator</div>
+          <div style="font-size:0.85rem;color:var(--text-muted);">Calculates net revenue after accurately deducting storage rent, transport cost, and market fees.</div>
+        </div>
+
+        <div class="card" style="border-top:3px solid var(--accent-teal);">
+          <div style="font-size:2rem;margin-bottom:0.75rem;">🌐</div>
+          <div style="font-weight:700;margin-bottom:0.5rem;">24 Languages & 59 Crops</div>
+          <div style="font-size:0.85rem;color:var(--text-muted);">Full multilingual support with localized names for vegetables, fruits, grains, millets, and spices.</div>
+        </div>
+      </div>
+
+
+
+      <div style="margin-top:2rem;text-align:center;">
+        <button class="hero-cta" onclick="navigateTo('find')" style="font-size:1rem;">
+          🚀 Get Started — Find Your Best Cold Storage
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ FIND STORAGE PAGE ════════════ -->
+  <section id="page-find" class="page" aria-label="Find cold storage">
+
+    <!-- Steps -->
+    <div class="steps-bar" aria-label="Progress steps">
+      <div class="step-item active" id="step-1">
+        <div class="step-dot">1</div>
+        <div class="step-label" data-i18n="step1">Enter Details</div>
+      </div>
+      <div class="step-item" id="step-2">
+        <div class="step-dot">2</div>
+        <div class="step-label" data-i18n="step2">Find Storages</div>
+      </div>
+      <div class="step-item" id="step-3">
+        <div class="step-dot">3</div>
+        <div class="step-label" data-i18n="step3">Optimize</div>
+      </div>
+      <div class="step-item" id="step-4">
+        <div class="step-dot">4</div>
+        <div class="step-label" data-i18n="step4">Recommend</div>
+      </div>
+      <div class="step-item" id="step-5">
+        <div class="step-dot">5</div>
+        <div class="step-label" data-i18n="step5">Book</div>
+      </div>
+    </div>
+
+    <!-- Two-column layout -->
+    <div class="find-layout">
+
+      <!-- LEFT PANEL: Form + Results -->
+      <div class="find-left" id="find-left">
+
+        <!-- Farmer Form -->
+        <div class="card">
+          <div class="card-title" style="display:flex;justify-content:space-between;align-items:center;">
+            <div style="display:flex;align-items:center;gap:0.5rem;">
+              <span class="card-icon">🧑‍🌾</span>
+              <span data-i18n="form_title">Farmer Requirement</span>
+            </div>
+            <span style="font-size:0.7rem;color:var(--accent-green-l);font-weight:600;">59 Crops Supported</span>
+          </div>
+
+          <!-- Quick In-Form Language Switcher -->
+          <div class="form-lang-container">
+            <div class="form-lang-label">
+              <span>🗣️</span>
+              <span data-i18n="select_language">Select Language</span>
+              <span style="font-size:0.65rem;color:var(--text-muted);margin-left:auto;">24 Indian Languages</span>
+            </div>
+            <div class="form-lang-pills" id="form-lang-pills">
+              <button type="button" class="lang-pill active" data-lang="en">English</button>
+              <button type="button" class="lang-pill" data-lang="hi">हिन्दी</button>
+              <button type="button" class="lang-pill" data-lang="te">తెలుగు</button>
+              <button type="button" class="lang-pill" data-lang="ta">தமிழ்</button>
+              <button type="button" class="lang-pill" data-lang="kn">ಕನ್ನಡ</button>
+              <button type="button" class="lang-pill" data-lang="ml">മലയാളം</button>
+              <button type="button" class="lang-pill" data-lang="mr">मराठी</button>
+              <button type="button" class="lang-pill" data-lang="gu">ગુજરાતી</button>
+              <button type="button" class="lang-pill" data-lang="bn">বাংলা</button>
+              <button type="button" class="lang-pill" data-lang="pa">ਪੰਜਾਬੀ</button>
+              <button type="button" class="lang-pill" data-lang="or">ଓଡ଼ିଆ</button>
+            </div>
+          </div>
+
+          <form class="farmer-form" id="farmer-form" novalidate>
+
+            <div class="form-group">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <label class="form-label" for="crop-select" data-i18n="form_crop" style="margin:0;">Crop</label>
+                <span style="font-size:0.68rem;color:var(--text-muted);" id="crop-count-badge">59 crops</span>
+              </div>
+              
+              <!-- Crop Category Filter Chips -->
+              <div class="crop-category-chips" id="crop-category-chips">
+                <button type="button" class="crop-chip active" data-category="all">🌾 All (59)</button>
+                <button type="button" class="crop-chip" data-category="vegetables">🥦 Vegetables</button>
+                <button type="button" class="crop-chip" data-category="fruits">🍎 Fruits</button>
+                <button type="button" class="crop-chip" data-category="grains">🌾 Grains & Millets</button>
+                <button type="button" class="crop-chip" data-category="spices">🌶️ Spices & Cash Crops</button>
+              </div>
+
+              <select class="form-control" id="crop-select" required aria-label="Select crop" style="margin-top:0.4rem;">
+                <option value="" data-i18n-option="form_placeholder_crop">Select crop</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="qty-input" data-i18n="form_quantity">Required Quantity (kg)</label>
+              <input
+                class="form-control"
+                type="number"
+                id="qty-input"
+                min="1"
+                max="10000000"
+                placeholder="e.g. 1000"
+                required
+                aria-label="Required quantity in kg"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="state-select" data-i18n="form_state">State / UT</label>
+              <select class="form-control" id="state-select" required aria-label="Select state">
+                <option value="" data-i18n-option="form_placeholder_state">Select state</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="district-select" data-i18n="form_district">District</label>
+              <select class="form-control" id="district-select" required disabled aria-label="Select district">
+                <option value="" data-i18n-option="form_placeholder_district">Select district</option>
+              </select>
+            </div>
+
+            <!-- Market & Pricing Inputs -->
+            <div class="form-group">
+              <label class="form-label" for="harvest-date" data-i18n="form_harvest_date">Harvest Date</label>
+              <input class="form-control" type="date" id="harvest-date" aria-label="Harvest date" />
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+              <div class="form-group" style="margin:0;">
+                <label class="form-label" for="current-price" data-i18n="form_current_price">Current Market Price (₹/kg)</label>
+                <input class="form-control" type="number" id="current-price" min="1" placeholder="e.g. 25" aria-label="Current market price per kg" />
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label class="form-label" for="expected-price"><span data-i18n="form_expected_price">Expected Selling Price (₹/kg)</span> <span style="font-size:0.65rem;color:var(--text-muted);" data-i18n="form_optional">(optional)</span></label>
+                <input class="form-control" type="number" id="expected-price" min="1" placeholder="e.g. 30" aria-label="Expected selling price per kg" />
+              </div>
+            </div>
+
+        <!-- Sensitivity Analysis Weights Card -->
+        <div class="card" id="sensitivity-card" style="margin-top:1rem;border-top:3px solid var(--accent-amber);">
+          <div class="card-title" style="cursor:pointer;user-select:none;" onclick="document.getElementById('sensitivity-body').style.display=document.getElementById('sensitivity-body').style.display==='none'?'block':'none'">
+            <span class="card-icon">⚖️</span>
+            <span>Sensitivity Analysis — Adjust Optimization Weights</span>
+            <span style="font-size:0.7rem;color:var(--text-muted);margin-left:auto;">(click to expand)</span>
+          </div>
+          <div id="sensitivity-body" style="display:none;">
+            <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:0.75rem;">
+              Adjust priorities and click <strong>Recalculate</strong> to observe how the recommendation changes.
+              Weights are auto-normalised to sum to 1.0.
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem 1rem;">
+              <div class="form-group" style="margin:0;">
+                <label class="form-label" style="font-size:0.72rem;">Transport Cost <span id="w-transport-val" style="color:var(--accent-amber);">25</span>%</label>
+                <input type="range" id="w-transport" min="0" max="50" value="25" class="form-control" style="padding:0;" oninput="document.getElementById('w-transport-val').textContent=this.value">
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label class="form-label" style="font-size:0.72rem;">Storage Cost <span id="w-storage-val" style="color:var(--accent-amber);">15</span>%</label>
+                <input type="range" id="w-storage" min="0" max="50" value="15" class="form-control" style="padding:0;" oninput="document.getElementById('w-storage-val').textContent=this.value">
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label class="form-label" style="font-size:0.72rem;">Distance <span id="w-distance-val" style="color:var(--accent-amber);">15</span>%</label>
+                <input type="range" id="w-distance" min="0" max="50" value="15" class="form-control" style="padding:0;" oninput="document.getElementById('w-distance-val').textContent=this.value">
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label class="form-label" style="font-size:0.72rem;">Spoilage Risk <span id="w-spoilage-val" style="color:var(--accent-amber);">15</span>%</label>
+                <input type="range" id="w-spoilage" min="0" max="50" value="15" class="form-control" style="padding:0;" oninput="document.getElementById('w-spoilage-val').textContent=this.value">
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label class="form-label" style="font-size:0.72rem;">Supply-chain Delay <span id="w-delay-val" style="color:var(--accent-amber);">10</span>%</label>
+                <input type="range" id="w-delay" min="0" max="50" value="10" class="form-control" style="padding:0;" oninput="document.getElementById('w-delay-val').textContent=this.value">
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label class="form-label" style="font-size:0.72rem;">Storage Duration <span id="w-duration-val" style="color:var(--accent-amber);">5</span>%</label>
+                <input type="range" id="w-duration" min="0" max="30" value="5" class="form-control" style="padding:0;" oninput="document.getElementById('w-duration-val').textContent=this.value">
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label class="form-label" style="font-size:0.72rem;">Availability <span id="w-availability-val" style="color:var(--accent-amber);">10</span>%</label>
+                <input type="range" id="w-availability" min="0" max="30" value="10" class="form-control" style="padding:0;" oninput="document.getElementById('w-availability-val').textContent=this.value">
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label class="form-label" style="font-size:0.72rem;">Crop Suitability <span id="w-suitability-val" style="color:var(--accent-amber);">5</span>%</label>
+                <input type="range" id="w-suitability" min="0" max="30" value="5" class="form-control" style="padding:0;" oninput="document.getElementById('w-suitability-val').textContent=this.value">
+              </div>
+            </div>
+            <div style="margin-top:0.75rem;font-size:0.68rem;color:var(--text-muted);">
+              ℹ️ Weights are normalised so they always sum to 1.0 regardless of slider values.
+            </div>
+            <button type="button" onclick="applySensitivityWeights()" style="margin-top:0.75rem;padding:0.45rem 1.2rem;background:linear-gradient(135deg,var(--accent-amber),#d97706);color:#000;border:none;border-radius:var(--radius);font-weight:700;cursor:pointer;font-size:0.82rem;">🔄 Recalculate with New Weights</button>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="find-submit-btn">
+          🔍 <span data-i18n="form_submit">Find Best Cold Storage</span>
+        </button>
+          </form>
+        </div>
+
+        <!-- Farmer Input Display -->
+        <div class="farmer-input-display card" id="farmer-input-display" style="display:none;" aria-live="polite">
+          <div class="card-title" style="font-size:0.85rem;">
+            <span>📋</span> Farmer Input
+          </div>
+          <div class="farmer-input-row">
+            <span class="farmer-input-label" data-i18n="form_crop">Crop</span>
+            <span class="farmer-input-value" id="farmer-crop">—</span>
+          </div>
+          <div class="farmer-input-row">
+            <span class="farmer-input-label" data-i18n="form_quantity">Quantity</span>
+            <span class="farmer-input-value" id="farmer-qty">—</span>
+          </div>
+          <div class="farmer-input-row">
+            <span class="farmer-input-label" data-i18n="form_district">District</span>
+            <span class="farmer-input-value" id="farmer-district">—</span>
+          </div>
+          <div class="farmer-input-row">
+            <span class="farmer-input-label" data-i18n="form_state">State</span>
+            <span class="farmer-input-value" id="farmer-state">—</span>
+          </div>
+        </div>
+
+        <!-- LOADERS -->
+        <div class="loader" id="loader-suitable" aria-live="polite">
+          <div class="loader-spinner"></div><span data-i18n="loading">Processing...</span>
+        </div>
+
+        <!-- SUITABLE STORAGES -->
+        <div id="suitable-section" style="display:none;" aria-live="polite">
+          <div class="section-header">
+            <div class="section-title">
+              🏭 <span data-i18n="suitable_title">Suitable Cold Storages Found</span>
+              <span class="count-badge" id="suitable-count">0</span>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table aria-label="Suitable cold storages">
+              <thead>
+                <tr>
+                  <th data-i18n="col_id">ID</th>
+                  <th data-i18n="col_name">Name</th>
+                  <th data-i18n="col_state">State</th>
+                  <th data-i18n="col_district">District</th>
+                  <th data-i18n="col_capacity">Avail. Cap (kg)</th>
+                  <th data-i18n="col_cost">Cost/kg</th>
+                  <th data-i18n="col_distance">Dist (km)</th>
+                  <th data-i18n="col_transport">Transport ₹</th>
+                  <th data-i18n="col_total">Total ₹</th>
+                  <th data-i18n="spoilage_risk">Spoilage</th>
+                </tr>
+              </thead>
+              <tbody id="suitable-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SUITABLE MARKETS / MANDIS -->
+        <div id="suitable-markets-section" style="display:none;" aria-live="polite">
+          <div class="section-header">
+            <div class="section-title">
+              🏛️ <span>Compatible Wholesale Mandis & Markets</span>
+              <span class="count-badge" id="markets-count" style="background:rgba(139,92,246,0.15);color:var(--accent-purple);">0</span>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table aria-label="Compatible wholesale markets">
+              <thead>
+                <tr>
+                  <th>Mandi ID</th>
+                  <th>Market Name</th>
+                  <th>State</th>
+                  <th>Demand Index</th>
+                  <th>Est. Crop Price</th>
+                  <th>Market Fee</th>
+                </tr>
+              </thead>
+              <tbody id="suitable-markets-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- POST-HARVEST LOSS PREDICTION -->
+        <div id="loss-prediction-section" style="display:none;" aria-live="polite">
+          <div class="section-header">
+            <div class="section-title">
+              🔬 <span>Post-Harvest Loss & Spoilage Prediction</span>
+            </div>
+          </div>
+          <div id="loss-prediction-content"></div>
+        </div>
+
+        <!-- SUPPLY CHAIN COMBINATIONS RANKING -->
+        <div id="supply-chain-combinations-section" style="display:none;" aria-live="polite">
+          <div class="section-header">
+            <div class="section-title">
+              ⛓️ <span>End-to-End Supply Chain Combinations (Storage + Market)</span>
+              <span class="count-badge" id="combinations-count">0</span>
+            </div>
+          </div>
+          <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:0.5rem;padding:0.4rem 0.6rem;background:rgba(34,197,94,0.06);border-radius:6px;border:1px solid rgba(34,197,94,0.15);">
+            Evaluates the complete route: Farmer ➔ Cold Storage ➔ Wholesale Mandi to maximize farmer net profit and minimize spoilage.
+          </div>
+          <div class="table-wrapper">
+            <table aria-label="Supply chain combinations">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Cold Storage</th>
+                  <th>Wholesale Mandi</th>
+                  <th>Total Dist</th>
+                  <th>Total Cost</th>
+                  <th>Est. Revenue</th>
+                  <th>Expected Profit</th>
+                  <th>Spoilage</th>
+                </tr>
+              </thead>
+              <tbody id="combinations-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- EXCLUDED STORAGES (Hard-Filtered) -->
+        <div id="excluded-section" style="display:none;" aria-live="polite">
+          <div class="section-header">
+            <div class="section-title" style="color:#f87171;">
+              🚫 <span>Excluded Storages</span>
+              <span class="count-badge" id="excluded-count" style="background:rgba(239,68,68,0.15);color:#f87171;">0</span>
+            </div>
+          </div>
+          <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:0.5rem;padding:0.4rem 0.6rem;background:rgba(239,68,68,0.06);border-radius:6px;border:1px solid rgba(239,68,68,0.15);">
+            These storages were excluded before scoring because they fail a mandatory hard constraint (capacity, crop compatibility, or storage conditions).
+          </div>
+          <div class="table-wrapper">
+            <table aria-label="Excluded cold storages and their reasons">
+              <thead>
+                <tr>
+                  <th>ID</th><th>Name</th><th>State</th><th>District</th><th>Available Cap</th><th>Reason(s) for Exclusion</th>
+                </tr>
+              </thead>
+              <tbody id="excluded-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- CLASSICAL LOADER -->
+        <div class="loader" id="loader-classical" aria-live="polite">
+          <div class="loader-spinner"></div><span data-i18n="optimizing_classical">Running Classical Optimization...</span>
+        </div>
+
+        <!-- CLASSICAL RESULT -->
+        <div id="classical-section" style="display:none;" aria-live="polite">
+          <div class="section-header">
+            <div class="section-title">🔵 <span data-i18n="classical_title">Classical Optimization Result</span></div>
+          </div>
+          <div id="classical-result"></div>
+        </div>
+
+
+
+        <!-- RECOMMENDATION -->
+        <div id="recommendation-section" style="display:none;" aria-live="polite">
+          <div id="recommendation-card"></div>
+        </div>
+
+        <!-- SELL NOW vs STORE DECISION -->
+        <div id="sell-vs-store-section" style="display:none;" aria-live="polite">
+          <div class="section-header">
+            <div class="section-title">⚖️ <span data-i18n="sec_sell_vs_store">Should You Sell Now or Store First?</span></div>
+          </div>
+          <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.75rem;padding:0.4rem 0.6rem;background:rgba(245,158,11,0.06);border-radius:6px;border:1px solid rgba(245,158,11,0.15);" data-i18n="sec_sell_vs_store_desc">
+            These are <strong>estimated values</strong> based on the crop, current price, expected spoilage and storage costs. Actual results may vary.
+          </div>
+          <div id="sell-vs-store-content"></div>
+        </div>
+
+        <!-- PROFIT CALCULATOR -->
+        <div id="profit-calculator-section" style="display:none;" aria-live="polite">
+          <div class="section-header">
+            <div class="section-title">💰 <span data-i18n="sec_profit_calc">Estimated Profit Calculator</span></div>
+          </div>
+          <div id="profit-calculator-content"></div>
+        </div>
+
+        <!-- STORAGE DURATION COMPARISON -->
+        <div id="storage-duration-section" style="display:none;" aria-live="polite">
+          <div class="section-header">
+            <div class="section-title">📅 <span data-i18n="sec_storage_duration">Storage Duration Comparison</span></div>
+          </div>
+          <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:0.5rem;" data-i18n="sec_storage_duration_desc">Compare estimated net revenue across different storage periods. All values are estimates.</div>
+          <div id="storage-duration-content"></div>
+        </div>
+
+        <!-- BOOKING SUCCESS -->
+        <div id="booking-success-section" style="display:none;" aria-live="polite">
+          <div id="booking-success"></div>
+        </div>
+
+      </div><!-- /find-left -->
+
+      <!-- RIGHT PANEL: Map -->
+      <div class="find-right">
+        <div class="map-container" id="map-container">
+          <div id="map" aria-label="Interactive India map showing farmer location and cold storages"></div>
+        </div>
+
+        <!-- Map Legend -->
+        <div class="card" style="padding:0.75rem 1rem;">
+          <div style="font-size:0.75rem;font-weight:700;color:var(--text-secondary);margin-bottom:0.5rem;">SUPPLY CHAIN MAP LEGEND</div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.75rem;font-size:0.75rem;color:var(--text-secondary);">
+            <div style="display:flex;align-items:center;gap:0.35rem;">
+              <span style="font-size:1rem;">🧑‍🌾</span> <span data-i18n="farmer_location">Farmer Location</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.35rem;">
+              <span style="font-size:1rem;">🏭</span> <span data-i18n="storage_location">Cold Storage</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.35rem;">
+              <span style="font-size:1rem;">🏛️</span> <span>Wholesale Mandi</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.35rem;">
+              <span style="width:16px;height:3px;background:var(--accent-green);display:inline-block;border-radius:2px;"></span>
+              <span>Leg 1: Farmer ➔ Storage</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.35rem;">
+              <span style="width:16px;height:3px;background:var(--accent-purple);display:inline-block;border-radius:2px;"></span>
+              <span>Leg 2: Storage ➔ Mandi</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Route Info (shown after recommendation) -->
+        <div id="route-info-card" class="card" style="display:none;background:linear-gradient(135deg,rgba(34,197,94,0.06),rgba(30,41,59,0.9));border-color:var(--border-green);">
+          <div class="card-title">
+            <span>🛣️</span> <span>End-to-End Route & Logistics Summary</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;font-size:0.82rem;">
+            <div style="background:var(--bg-secondary);border-radius:6px;padding:0.6rem;">
+              <div style="color:var(--text-muted);font-size:0.7rem;">Total Logistics Dist</div>
+              <div style="font-weight:700;color:var(--accent-green);" id="route-distance">—</div>
+            </div>
+            <div style="background:var(--bg-secondary);border-radius:6px;padding:0.6rem;">
+              <div style="color:var(--text-muted);font-size:0.7rem;">Total Travel Time</div>
+              <div style="font-weight:700;color:var(--accent-green);" id="route-time">—</div>
+            </div>
+            <div style="background:var(--bg-secondary);border-radius:6px;padding:0.6rem;">
+              <div style="color:var(--text-muted);font-size:0.7rem;">Total Transport Cost</div>
+              <div style="font-weight:700;" id="route-cost">—</div>
+            </div>
+            <div style="background:var(--bg-secondary);border-radius:6px;padding:0.6rem;">
+              <div style="color:var(--text-muted);font-size:0.7rem;">Optimal Destination</div>
+              <div style="font-weight:700;font-size:0.75rem;color:var(--accent-purple);" id="route-storage">—</div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /find-right -->
+
+    </div><!-- /find-layout -->
+  </section>
+
+  <!-- ════════════ MY BOOKINGS PAGE ════════════ -->
+  <section id="page-bookings" class="page" aria-label="My bookings">
+    <div class="bookings-page">
+      <h1 class="page-title">📋 <span data-i18n="mybookings_title">My Bookings</span></h1>
+      <div id="bookings-list" aria-live="polite">
+        <div class="empty-state" data-i18n="no_bookings">No bookings yet.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ DASHBOARD PAGE ════════════ -->
+  <section id="page-dashboard" class="page" aria-label="Dashboard">
+    <div class="dashboard-page">
+      <h1 class="dashboard-title">📊 <span data-i18n="dashboard_title">Dashboard</span>
+        <button id="reset-db-btn" style="margin-left:auto;font-size:0.7rem;padding:0.3rem 0.7rem;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.25);border-radius:6px;color:#f87171;cursor:pointer;font-family:Inter,sans-serif;">🔄 Reset Data</button>
+      </h1>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-icon">🏭</div>
+          <div class="kpi-value" id="kpi-total-storages">—</div>
+          <div class="kpi-label" data-i18n="dash_total_storages">Total Cold Storages</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon">📦</div>
+          <div class="kpi-value" id="kpi-available">—</div>
+          <div class="kpi-label" data-i18n="dash_available">Available Capacity (Tonnes)</div>
+        </div>
+        <div class="kpi-card" style="--before-bg:linear-gradient(135deg,#ef4444,#f97316);">
+          <div class="kpi-icon">🔒</div>
+          <div class="kpi-value" id="kpi-booked" style="color:var(--accent-amber);">—</div>
+          <div class="kpi-label" data-i18n="dash_booked">Booked Capacity (Tonnes)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon">🧑‍🌾</div>
+          <div class="kpi-value" id="kpi-farmers">—</div>
+          <div class="kpi-label" data-i18n="dash_farmers">Registered Farmers</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon">📋</div>
+          <div class="kpi-value" id="kpi-bookings">—</div>
+          <div class="kpi-label" data-i18n="dash_bookings">Total Bookings</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon">📈</div>
+          <div class="kpi-value" id="kpi-utilization" style="color:var(--accent-blue);">—</div>
+          <div class="kpi-label">Utilization Rate</div>
+        </div>
+        <!-- Supply Chain KPIs -->
+        <div class="kpi-card" style="--before-bg:linear-gradient(135deg,#10b981,#059669);">
+          <div class="kpi-icon">🌿</div>
+          <div class="kpi-value" id="kpi-loss-saved" style="color:#10b981;">—</div>
+          <div class="kpi-label">Post-Harvest Loss Reduced</div>
+        </div>
+        <div class="kpi-card" style="--before-bg:linear-gradient(135deg,#8b5cf6,#6366f1);">
+          <div class="kpi-icon">🛣️</div>
+          <div class="kpi-value" id="kpi-dist-saved" style="color:#a78bfa;">—</div>
+          <div class="kpi-label">Logistics Distance Saved</div>
+        </div>
+        <div class="kpi-card" style="--before-bg:linear-gradient(135deg,#3b82f6,#2563eb);">
+          <div class="kpi-icon">💰</div>
+          <div class="kpi-value" id="kpi-cost-saved" style="color:#60a5fa;">—</div>
+          <div class="kpi-label">Avg. Logistics Cost Saved</div>
+        </div>
+        <div class="kpi-card" style="--before-bg:linear-gradient(135deg,#f59e0b,#d97706);">
+          <div class="kpi-icon">💵</div>
+          <div class="kpi-value" id="kpi-total-profit" style="color:#fbbf24;">—</div>
+          <div class="kpi-label">Est. Farmer Net Profit</div>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="charts-grid">
+        <div class="chart-card">
+          <canvas id="chart-utilization"></canvas>
+        </div>
+        <div class="chart-card">
+          <canvas id="chart-crops"></canvas>
+        </div>
+        <div class="chart-card">
+          <canvas id="chart-bookings"></canvas>
+        </div>
+        <div class="chart-card">
+          <canvas id="chart-market-demand"></canvas>
+        </div>
+        <div class="chart-card">
+          <canvas id="chart-spoilage-risk"></canvas>
+        </div>
+      </div>
+
+      <!-- Recent Bookings -->
+      <div class="bookings-table">
+        <div class="bookings-table-header">
+          📋 Recent Bookings
+        </div>
+        <div style="overflow-x:auto;">
+          <div style="display:grid;grid-template-columns:90px 80px 100px 1fr 1fr 80px 90px;gap:0.5rem;padding:0.5rem 1.25rem;font-size:0.7rem;font-weight:700;color:var(--text-muted);border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:0.05em;">
+            <div>Booking ID</div>
+            <div>Crop</div>
+            <div>Qty (kg)</div>
+            <div>Storage</div>
+            <div>Location</div>
+            <div>Status</div>
+            <div>Date</div>
+          </div>
+          <div id="recent-bookings-list" aria-live="polite">
+            <div class="empty-state" data-i18n="no_bookings">No bookings yet.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════════════ ABOUT PAGE ════════════ -->
+  <section id="page-about" class="page" aria-label="About KisanSheetl">
+    <div class="about-page">
+      <div class="about-hero">
+        <div style="font-size:3rem;margin-bottom:0.75rem;">🌾</div>
+        <h1 data-i18n="about_title">About KisanSheetl</h1>
+        <p data-i18n="about_text">KisanSheetl is a practical agricultural technology platform that helps Indian farmers find and book the most suitable cold storage facilities using classical data-driven optimization and multi-factor decision analysis.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="about-card-icon">🗺️</div>
+          <div class="about-card-title">Interactive India Map</div>
+          <div class="about-card-text">Leaflet.js + OpenStreetMap integration showing farmer location, all suitable cold storages, recommended storage, and the optimal route with distance and travel time.</div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">🔵</div>
+          <div class="about-card-title">Smart Multi-Factor Optimization</div>
+          <div class="about-card-text">The platform evaluates storage options using distance, transportation cost, storage cost, spoilage risk, supply-chain delay, availability and crop suitability. Configurable weights via Sensitivity Analysis sliders.</div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">⛓️</div>
+          <div class="about-card-title">End-to-End Supply Chain</div>
+          <div class="about-card-text">Evaluates the complete route: Farmer → Cold Storage → Wholesale Mandi. Ranks all combinations by expected farmer net profit, cost, spoilage, and travel time.</div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">📦</div>
+          <div class="about-card-title">Dynamic Capacity</div>
+          <div class="about-card-text">Storage capacity updates in real time after each booking. Overbooking is prevented automatically. Farmers see actual available capacity at all times.</div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">🌐</div>
+          <div class="about-card-title">24 Indian Languages</div>
+          <div class="about-card-text">Full multilingual UI in all 22 Scheduled Languages plus English and Nepali. Complete translation of all UI elements, forms, results, and notifications.</div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">🛡️</div>
+          <div class="about-card-title">Registry Compliance</div>
+          <div class="about-card-text">KisanSheetl aligns with National Horticulture Board (NHB) cold chain norms and eNAM logistics integration standards for transparent agricultural trade.</div>
+        </div>
+      </div>
+
+      <!-- Tech Stack -->
+      <div class="tech-stack">
+        <h3>🛠️ Technology Stack</h3>
+        <div class="tech-chips">
+          <span class="tech-chip chip-green">HTML5</span>
+          <span class="tech-chip chip-green">CSS3</span>
+          <span class="tech-chip chip-green">JavaScript</span>
+          <span class="tech-chip chip-green">Leaflet.js</span>
+          <span class="tech-chip chip-green">OpenStreetMap</span>
+          <span class="tech-chip chip-blue">Chart.js</span>
+          <span class="tech-chip chip-blue">Local Storage</span>
+          <span class="tech-chip chip-amber">Haversine Distance</span>
+          <span class="tech-chip chip-amber">Min-Max Normalization</span>
+          <span class="tech-chip chip-amber">Weighted Multi-Factor Scoring</span>
+          <span class="tech-chip chip-teal">24-language i18n</span>
+          <span class="tech-chip chip-teal">Responsive SPA</span>
+          <span class="tech-chip chip-teal">Voice Assistant</span>
+          <span class="tech-chip chip-blue">Classical Optimization</span>
+          <span class="tech-chip chip-green">Data-Driven Recommendation</span>
+          <span class="tech-chip chip-amber">Supply Chain Optimization</span>
+        </div>
+      </div>
+
+      <!-- Classical Optimization Explained -->
+      <div style="background:linear-gradient(135deg,rgba(34,197,94,0.08),rgba(30,41,59,0.9));border:1px solid rgba(34,197,94,0.2);border-radius:var(--radius-lg);padding:1.5rem;margin-bottom:1.5rem;">
+        <h3 style="color:var(--accent-green-l);margin-bottom:1rem;">🔵 Classical Optimization — How It Works</h3>
+        <div style="font-size:0.85rem;color:var(--text-secondary);line-height:1.8;">
+          <p><strong style="color:var(--text-primary);">Step 1 — Hard Filtering:</strong> Storages that fail mandatory constraints are removed before scoring: insufficient capacity, crop incompatibility, or unsuitable temperature range.</p>
+          <br>
+          <p><strong style="color:var(--text-primary);">Step 2 — Feature Computation:</strong> For each eligible storage the system calculates distance (Haversine formula), transportation cost, storage cost, spoilage risk, and supply-chain delay.</p>
+          <br>
+          <p><strong style="color:var(--text-primary);">Step 3 — Min-Max Normalization:</strong> Each factor is scaled to [0, 1] so no single factor dominates due to its numerical scale.</p>
+          <br>
+          <p><strong style="color:var(--text-primary);">Step 4 — Weighted Score:</strong> A weighted sum is computed across all normalized factors:</p>
+          <p style="font-family:monospace;font-size:0.78rem;background:var(--bg-secondary);border-radius:6px;padding:0.6rem 0.85rem;margin:0.5rem 0;line-height:1.6;">
+            Score = w₁·(transport cost) + w₂·(storage cost) + w₃·(distance)<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ w₄·(spoilage risk) + w₅·(delay) + w₆·(duration)<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;− w₇·(availability) − w₈·(crop suitability)<br>
+            <em style="color:var(--text-muted);">Lower score = better recommendation</em>
+          </p>
+          <br>
+          <p><strong style="color:var(--text-primary);">Step 5 — Ranking:</strong> All eligible storages are sorted by score (ascending). The storage with the lowest score is recommended. Configurable weights allow farmers to adjust priorities via the Sensitivity Analysis sliders.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ═══════════════════════════════════════════════════
+     BOOKING MODAL
+═══════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="booking-modal" id="booking-modal">
+    <h2 class="modal-title" id="modal-title">🗓️ <span data-i18n="confirm_title">Confirm Booking</span></h2>
+
+    <div class="modal-info">
+      <div class="modal-info-item">
+        <div class="modal-info-label" data-i18n="confirm_crop">Crop</div>
+        <div class="modal-info-value" id="modal-crop">—</div>
+      </div>
+      <div class="modal-info-item">
+        <div class="modal-info-label" data-i18n="confirm_qty">Quantity</div>
+        <div class="modal-info-value" id="modal-qty">—</div>
+      </div>
+      <div class="modal-info-item modal-storage-info" style="grid-column:1/-1;">
+        <div class="modal-info-label" data-i18n="confirm_storage">Storage</div>
+        <div class="modal-info-value" id="modal-storage">—</div>
+        <div style="font-size:0.72rem;color:var(--text-muted);margin-top:0.15rem;" id="modal-district">—</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="booking-date" data-i18n="confirm_date">Booking Date</label>
+      <input type="date" class="form-control" id="booking-date" />
+    </div>
+
+    <div class="form-group" style="margin-top:0.75rem;">
+      <label class="form-label" for="booking-duration" data-i18n="confirm_duration">Storage Duration (days)</label>
+      <input type="number" class="form-control" id="booking-duration" min="1" max="365" value="30" />
+    </div>
+
+    <div class="modal-actions">
+      <button class="confirm-btn" id="confirm-booking-btn">
+        ✅ <span data-i18n="confirm_btn">Confirm Booking</span>
+      </button>
+      <button class="cancel-btn" id="cancel-booking-btn" data-i18n="cancel_btn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     VOICE ASSISTANT FAB
+═══════════════════════════════════════════════════ -->
+<div class="voice-fab-wrapper" aria-label="Voice Assistant">
+
+  <!-- Panel -->
+  <div class="voice-panel" id="voice-panel" role="dialog" aria-labelledby="voice-panel-title">
+    <div class="voice-panel-header">
+      <span class="voice-brand">🎤</span>
+      <span id="voice-panel-title">Voice Assistant</span>
+      <button class="voice-panel-close" onclick="document.getElementById('voice-panel').classList.remove('open')" aria-label="Close voice panel">✕</button>
+    </div>
+
+    <!-- Visualizer -->
+    <div class="voice-indicator" id="voice-indicator">
+      <div class="voice-bar"></div>
+      <div class="voice-bar"></div>
+      <div class="voice-bar"></div>
+      <div class="voice-bar"></div>
+      <div class="voice-bar"></div>
+      <div class="voice-bar"></div>
+      <div class="voice-bar"></div>
+    </div>
+
+    <div class="voice-status-text" id="voice-status-text">Tap 🎤 to speak</div>
+    <div class="voice-transcript" id="voice-transcript"></div>
+
+    <!-- Quick Commands -->
+    <div class="voice-commands">
+      <div class="voice-commands-title">Quick Commands</div>
+      <div class="voice-chips">
+        <button class="voice-chip" onclick="Voice.speak(Voice.VOICE_PROMPTS[getCurrentLang()]?.welcome || Voice.VOICE_PROMPTS.en.welcome)">👋 Help</button>
+        <button class="voice-chip" onclick="handleVoiceInput('find storage')">🔍 Find Storage</button>
+        <button class="voice-chip" onclick="handleVoiceInput('dashboard')">📊 Dashboard</button>
+        <button class="voice-chip" onclick="handleVoiceInput('my bookings')">📋 Bookings</button>
+        <button class="voice-chip" onclick="handleVoiceInput('home')">🏠 Home</button>
+        <button class="voice-chip" onclick="handleVoiceInput('read result')">🔊 Read Result</button>
+        <button class="voice-chip" onclick="Voice.startListening()">🎤 Listen</button>
+      </div>
+    </div>
+
+    <!-- Lang info -->
+    <div style="margin-top:0.6rem;font-size:0.68rem;color:var(--text-muted);text-align:center;">
+      Language: <strong id="voice-lang-display">English (India)</strong>
+    </div>
+  </div>
+
+  <!-- FAB Button: click=listen, double-click=toggle panel -->
+  <button
+    id="voice-fab"
+    class="voice-idle"
+    onclick="Voice.onFabClick()"
+    ondblclick="Voice.togglePanel(); event.preventDefault();"
+    title="🎤 Click to speak | Double-click for panel"
+    aria-label="Voice Assistant — Click to speak, double-click to open panel"
+  >🎤</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════════ -->
+<footer class="footer" role="contentinfo">
+  <div>🌾 KisanSheetl — Smart Cold Storage Optimization Platform for Indian Farmers</div>
+  <div class="footer-links">
+    <a href="#" onclick="navigateTo('find');return false;" data-i18n="nav_find">Find Storage</a>
+    <a href="#" onclick="navigateTo('dashboard');return false;" data-i18n="nav_dashboard">Dashboard</a>
+    <a href="#" onclick="navigateTo('about');return false;" data-i18n="nav_about">About</a>
+  </div>
+  <div style="margin-top:0.5rem;color:var(--text-muted);">
+    © 2026 KisanSheetl Platform. In partnership with National Horticulture Board and Agri-Tech Solvers.
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════
+     SCRIPTS (load order matters)
+═══════════════════════════════════════════════════ -->
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+<!-- App Scripts -->
+<script src="data.js"></script>
+<script src="i18n.js"></script>
+<script src="db.js"></script>
+<script src="classical_optimizer.js"></script>
+<script src="optimizer.js"></script>
+<script src="map.js"></script>
+<script src="dashboard.js"></script>
+<script src="voice.js"></script>
+<script src="app.js"></script>
+
+<!-- Route info card is now updated directly in app.js -->
+
+</body>
+</html>
